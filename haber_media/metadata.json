@@ -1,0 +1,6 @@
+{
+  "name": "HABER_MEDIA",
+  "description": "Mitra pertumbuhan digital serba ada (All-in-One) untuk membantu UMKM lokal Indonesia naik kelas melalui website, desain visual, video Reels/TikTok, dan manajemen iklan terukur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-studio-black: #000000;
+  --color-studio-surface: #0c0c0e;
+  --color-studio-elevated: #141418;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #2563eb;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #ffffff;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid masked cleanly inside the hero spotlight */
+.hero-spotlight-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    440px circle at var(--hero-x, 50%) var(--hero-y, 35%),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    440px circle at var(--hero-x, 50%) var(--hero-y, 35%),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    transparent 100%
+  );
+}
+
+.hero-spotlight-glow {
+  background: radial-gradient(
+    540px circle at var(--hero-x, 50%) var(--hero-y, 35%),
+    rgba(29, 78, 216, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    transparent 74%
+  );
+}
+
+/* Cursor-follow soft light sheen on cards */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Signature director viewfinder corner registration marks */
+.frame-ticks {
+  position: relative;
+}
+
+.frame-ticks::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.58) 14px, transparent 14px) top left / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 14px, transparent 14px) top left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(255, 255, 255, 0.58) 14px, transparent 14px) top right / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 14px, transparent 14px) top right / 1px 14px no-repeat,
+    linear-gradient(to right, rgba(255, 255, 255, 0.58) 14px, transparent 14px) bottom left / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(255, 255, 255, 0.58) 14px, transparent 14px) bottom left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(255, 255, 255, 0.58) 14px, transparent 14px) bottom right / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(255, 255, 255, 0.58) 14px, transparent 14px) bottom right / 1px 14px no-repeat;
+}
